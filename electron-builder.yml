@@ -1,0 +1,36 @@
+appId: com.yourname.retro-journal
+productName: Retro Journal
+directories:
+  buildResources: resources
+  output: dist
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{.eslintignore,.eslintrc.json,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
+  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+asarUnpack:
+  - resources/**
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: resources/icon.png
+mac:
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+  icon: resources/icon.png
+  category: public.app-category.productivity
+linux:
+  target:
+    - AppImage
+  icon: resources/icon.png
+  category: Office
+publish:
+  provider: github
+  owner: yourusername
+  repo: retro-journal

@@ -1,0 +1,348 @@
+/* ============================================
+   RETRO JOURNAL - AUTHENTIC RETRO COMPUTING
+   Temple OS / DOS / BBS / Early Internet Aesthetic
+   ============================================ */
+
+/* ===== IMPORT RETRO FONTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=block');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=block');
+
+/* ===== CGA/VGA 16-COLOR PALETTE ===== */
+:root {
+  /* Pure CGA colors - authentic 16-color palette */
+  --cga-black: #000000;
+  --cga-blue: #0000AA;
+  --cga-green: #00AA00;
+  --cga-cyan: #00AAAA;
+  --cga-red: #AA0000;
+  --cga-magenta: #AA00AA;
+  --cga-brown: #AA5500;
+  --cga-light-gray: #AAAAAA;
+  --cga-dark-gray: #555555;
+  --cga-light-blue: #5555FF;
+  --cga-light-green: #55FF55;
+  --cga-light-cyan: #55FFFF;
+  --cga-light-red: #FF5555;
+  --cga-light-magenta: #FF55FF;
+  --cga-yellow: #FFFF55;
+  --cga-white: #FFFFFF;
+  
+  /* ===== SEMANTIC ASSIGNMENTS ===== */
+  /* Background colors */
+  --bg-primary: var(--cga-black);              /* Main app background */
+  --bg-secondary: var(--cga-blue);             /* Window chrome, title bars */
+  --bg-tertiary: var(--cga-light-gray);         /* Inactive elements */
+  --bg-input: var(--cga-dark-gray);            /* Text input backgrounds */
+  
+  /* Text colors */
+  --text-primary: var(--cga-white);            /* Main text */
+  --text-secondary: var(--cga-light-gray);     /* Secondary text */
+  --text-inverted: var(--cga-black);           /* Text on light backgrounds */
+  --text-link: var(--cga-light-cyan);         /* Links and interactive text */
+  --text-warning: var(--cga-yellow);          /* Warnings */
+  --text-error: var(--cga-light-red);         /* Errors */
+  --text-success: var(--cga-light-green);     /* Success states */
+  
+  /* UI Element colors */
+  --border-primary: var(--cga-white);         /* Primary borders */
+  --border-secondary: var(--cga-light-gray);  /* Secondary borders */
+  --border-active: var(--cga-light-cyan);    /* Active/selected borders */
+  
+  /* Accent colors */
+  --accent-1: var(--cga-cyan);                /* Primary accent */
+  --accent-2: var(--cga-magenta);             /* Secondary accent */
+  --accent-3: var(--cga-yellow);              /* Tertiary accent */
+  
+  /* ===== RETRO COMPUTING SPECIFIC ===== */
+  --phosphor-green: #33FF33;                  /* Classic terminal green */
+  --amber-monitor: #FFB000;                   /* Amber CRT monitors */
+  --paper-white: #F0F0E0;                    /* Off-white paper texture */
+  
+  /* ===== TYPOGRAPHY ===== */
+  /* PRIMARY: Use actual bitmap fonts */
+  --font-system: 'VT323', 'Consolas', 'Courier New', monospace;
+  --font-terminal: 'VT323', 'Consolas', 'Courier New', monospace;
+  --font-ui: 'VT323', 'MS Sans Serif', monospace;
+  --font-heading: 'Press Start 2P', 'Impact', monospace;
+  
+  /* Font sizes (in exact pixel values for pixel-perfect rendering) */
+  --text-xs: 8px;
+  --text-sm: 10px;
+  --text-base: 12px;
+  --text-lg: 14px;
+  --text-xl: 16px;
+  --text-2xl: 20px;
+  --text-3xl: 24px;
+  
+  /* ===== SPACING SYSTEM ===== */
+  /* Use multiples of 4px for authentic pixel grid */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  
+  /* ===== BORDER STYLES ===== */
+  --border-width: 2px;                        /* Chunky borders */
+  --border-style-solid: solid;
+  --border-style-dashed: dashed;
+  --border-style-double: double;              /* Classic double borders */
+  
+  /* ===== ANIMATION VALUES ===== */
+  --blink-speed: 530ms;                       /* DOS cursor blink timing */
+  --scanline-speed: 8s;                       /* CRT scanline animation */
+  --flicker-speed: 0.15s;                     /* CRT flicker effect */
+}
+
+/* ===== GLOBAL RESETS FOR RETRO LOOK ===== */
+* {
+  /* Remove all modern smooth rendering */
+  -webkit-font-smoothing: none !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  font-smooth: never !important;
+  text-rendering: optimizeSpeed !important;
+  
+  /* Force pixel-perfect rendering */
+  image-rendering: pixelated !important;
+  image-rendering: crisp-edges !important;
+  
+  /* Remove all transitions by default */
+  transition: none !important;
+}
+
+/* ===== BASE STYLES ===== */
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-system);
+  font-size: var(--text-base);
+  line-height: 1.2;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* ===== CRT SCREEN EFFECTS ===== */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  
+  /* Scanline effect */
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  
+  /* Subtle screen curve vignette */
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.3);
+  
+  /* Optional: CRT flicker */
+  animation: crt-flicker var(--flicker-speed) infinite alternate;
+}
+
+@keyframes crt-flicker {
+  0% { opacity: 0.97; }
+  100% { opacity: 1; }
+}
+
+#root {
+  position: relative;
+  height: 100vh;
+  z-index: 1;
+}
+
+/* ===== SCROLLBAR STYLING ===== */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cga-dark-gray);
+  border: 2px solid var(--cga-white);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cga-light-gray);
+  border: 2px solid var(--cga-dark-gray);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cga-white);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--cga-dark-gray);
+}
+
+/* ===== RETRO WINDOW CHROME ===== */
+.retro-window {
+  border: var(--border-width) solid var(--border-primary);
+  background: var(--bg-primary);
+  box-shadow: 
+    inset -2px -2px 0 var(--cga-dark-gray),
+    inset 2px 2px 0 var(--cga-white);
+}
+
+/* ===== ASCII ART PATTERNS ===== */
+.ascii-border {
+  font-family: var(--font-terminal);
+  white-space: pre;
+  line-height: 1;
+}
+
+/* ===== CRT MONITOR EFFECTS ===== */
+@keyframes crt-scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+.crt-scanline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+  z-index: 9998;
+  animation: crt-scanline var(--scanline-speed) linear infinite;
+}
+
+/* ===== PHOSPHOR GLOW EFFECT ===== */
+@keyframes phosphor-glow {
+  0%, 100% {
+    text-shadow: 
+      0 0 2px var(--phosphor-green),
+      0 0 4px var(--phosphor-green),
+      0 0 8px var(--phosphor-green);
+  }
+  50% {
+    text-shadow: 
+      0 0 4px var(--phosphor-green),
+      0 0 8px var(--phosphor-green),
+      0 0 12px var(--phosphor-green);
+  }
+}
+
+.phosphor-glow {
+  animation: phosphor-glow 2s ease-in-out infinite;
+}
+
+/* ===== BLINK ANIMATION (DOS Cursor) ===== */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.blink {
+  animation: blink var(--blink-speed) step-end infinite;
+}
+
+/* ===== BOOT SEQUENCE ANIMATION ===== */
+@keyframes boot-sequence {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.boot-sequence {
+  animation: boot-sequence 0.3s ease-out;
+}
+
+/* ===== ASCII LOADING SPINNER ===== */
+@keyframes ascii-spinner {
+  0% { content: '|'; }
+  25% { content: '/'; }
+  50% { content: '-'; }
+  75% { content: '\\'; }
+  100% { content: '|'; }
+}
+
+.ascii-spinner::after {
+  content: '|';
+  animation: ascii-spinner 0.8s steps(4) infinite;
+}
+
+/* ===== RETRO BUTTON PRESS ===== */
+.retro-button {
+  border: 2px outset var(--border-primary);
+  background: var(--cga-light-gray);
+  transition: none;
+}
+
+.retro-button:active {
+  border-style: inset;
+  transform: translate(1px, 1px);
+}
+
+/* ===== SCREEN SHAKE (For alerts/errors) ===== */
+@keyframes screen-shake {
+  0%, 100% { transform: translate(0, 0); }
+  10%, 30%, 50%, 70%, 90% { transform: translate(-2px, 0); }
+  20%, 40%, 60%, 80% { transform: translate(2px, 0); }
+}
+
+.screen-shake {
+  animation: screen-shake 0.5s;
+}
+
+/* ===== TYPEWRITER EFFECT ===== */
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typewriter 2s steps(40) 1s forwards;
+}
+
+/* ===== CURSOR ===== */
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  background: var(--text-primary);
+  animation: cursor-blink var(--blink-speed) infinite;
+  vertical-align: text-bottom;
+}
+
+@keyframes cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* ===== TEXT SELECTION ===== */
+::selection {
+  background: var(--cga-blue);
+  color: var(--cga-white);
+}
+
+::-moz-selection {
+  background: var(--cga-blue);
+  color: var(--cga-white);
+}
