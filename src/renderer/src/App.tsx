@@ -3,7 +3,6 @@ import { TitleBar } from '@/components/layout/TitleBar'
 import { Sidebar } from '@/components/layout/Sidebar'
 import { EditorContainer } from '@/components/editor/EditorContainer'
 import { useEntryStore } from '@/store/useEntryStore'
-import AdvancedAmbientManager from './components/ambient/AdvancedAmbientManager'
 import './globals.css'
 import './styles/ambient-animations.css'
 
@@ -46,15 +45,6 @@ function App() {
       
       {/* Status Bar */}
       <StatusBar />
-      
-      {/* Advanced Ambient Animation Layer */}
-      <AdvancedAmbientManager 
-        isActive={!isBooting}
-        entryCount={0} // TODO: Get actual entry count
-        currentText="" // TODO: Get current editor text
-        viewportWidth={window.innerWidth}
-        viewportHeight={window.innerHeight}
-      />
     </div>
   )
 }

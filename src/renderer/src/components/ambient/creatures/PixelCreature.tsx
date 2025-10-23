@@ -263,9 +263,7 @@ const PixelCreature: React.FC<PixelCreatureProps> = ({
         whiteSpace: 'pre',
         pointerEvents: 'none',
         zIndex: 1,
-        imageRendering: 'pixelated',
-        imageRendering: '-moz-crisp-edges',
-        imageRendering: 'crisp-edges',
+          imageRendering: 'pixelated',
         opacity: state.behaviorState === 'peeking' ? 0.8 : 0.95, // MORE VISIBLE!
         transform: state.direction === 'left' ? 'scaleX(-1)' : 'scaleX(1)',
         transition: state.behaviorState === 'peeking' ? 'opacity 0.3s ease' : 'none',

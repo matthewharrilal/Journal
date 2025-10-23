@@ -1,0 +1,73 @@
+/**
+ * RuneScapeUI.css
+ * Authentic RuneScape interface styling
+ */
+
+.runescape-ui {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Corner decorations (medieval style) */
+.rs-corner {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  background-color: #5C4033;
+  border: 2px solid #000000;
+  box-shadow: inset 2px 2px 0 #8B7355;
+}
+
+.rs-corner-tl {
+  top: 0;
+  left: 0;
+  border-right: 2px solid #3A2817;
+  border-bottom: 2px solid #3A2817;
+}
+
+.rs-corner-tr {
+  top: 0;
+  right: 0;
+  border-left: 2px solid #3A2817;
+  border-bottom: 2px solid #3A2817;
+}
+
+/* Medieval divider lines */
+.rs-divider-top {
+  position: absolute;
+  top: 8px;
+  left: 40px;
+  right: 40px;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    #8B7355 0px,
+    #8B7355 4px,
+    #5C4033 4px,
+    #5C4033 8px
+  );
+  border-top: 1px solid #000000;
+  border-bottom: 1px solid #000000;
+}
+
+.rs-divider-bottom {
+  position: absolute;
+  bottom: 8px;
+  left: 40px;
+  right: 40px;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    #8B7355 0px,
+    #8B7355 4px,
+    #5C4033 4px,
+    #5C4033 8px
+  );
+  border-top: 1px solid #000000;
+  border-bottom: 1px solid #000000;
+}

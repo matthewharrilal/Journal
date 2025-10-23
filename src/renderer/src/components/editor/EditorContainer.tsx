@@ -1,6 +1,7 @@
 import React from 'react'
 import { Editor } from './Editor'
 import { useEntryStore } from '@/store/useEntryStore'
+import AdvancedAmbientManager from '@/components/ambient/AdvancedAmbientManager'
 
 export const EditorContainer: React.FC = () => {
   const { currentEntry, updateEntry } = useEntryStore()
@@ -103,7 +104,9 @@ export const EditorContainer: React.FC = () => {
         display: 'flex',
         flexDirection: 'column',
         background: 'var(--cga-black)',
-        border: '2px inset var(--cga-dark-gray)'
+        border: '2px inset var(--cga-dark-gray)',
+        margin: 0, // Remove any default margins
+        padding: 0 // Remove any default padding
       }}
     >
       {/* ===== TERMINAL HEADER ===== */}
@@ -126,62 +129,43 @@ export const EditorContainer: React.FC = () => {
 
       {/* ===== ENTRY HEADER PANEL ===== */}
       <div 
+        className="editor-header"
         style={{
-          padding: 'var(--space-4)',
-          borderBottom: '2px solid var(--cga-dark-gray)',
-          background: 'var(--cga-dark-gray)',
-          display: 'flex',
-          alignItems: 'flex-start',
-          gap: 'var(--space-4)'
+          borderBottom: '3px solid #3A2817',
+          background: 'linear-gradient(180deg, #7A6850 0%, #5C4033 100%)', // RuneScape-style gradient
+          position: 'relative',
+          height: '120px', // TALLER for more creature space
+          overflow: 'hidden',
+          zIndex: 1,
+          boxShadow: 'inset 0 2px 0 #9A8870, 0 3px 5px rgba(0,0,0,0.3)'
         }}
       >
-        {/* Title Input */}
-        <input
-          type="text"
-          value={currentEntry.title}
-          onChange={handleTitleChange}
-          placeholder="UNTITLED_ENTRY.TXT"
+        {/* Header Content Wrapper */}
+        <div 
+          className="editor-header-content"
           style={{
             flex: 1,
-            fontSize: '16px',
-            fontWeight: 'bold',
-            color: 'var(--cga-white)',
-            background: 'transparent',
-            border: 'none',
-            borderBottom: '2px solid transparent',
-            outline: 'none',
-            fontFamily: 'var(--font-system)',
-            textTransform: 'uppercase',
-            letterSpacing: '1px',
-            padding: 'var(--space-1)'
-          }}
-          onFocus={(e) => e.target.style.borderBottomColor = 'var(--cga-cyan)'}
-          onBlur={(e) => e.target.style.borderBottomColor = 'transparent'}
-        />
-        
-        {/* Favorite Button */}
-        <button
-          onClick={handleToggleFavorite}
-          style={{
-            width: '32px',
-            height: '32px',
-            border: '2px outset var(--cga-light-gray)',
-            background: currentEntry.isFavorite ? 'var(--cga-yellow)' : 'var(--cga-light-gray)',
-            color: currentEntry.isFavorite ? 'var(--cga-black)' : 'var(--cga-black)',
-            fontSize: '16px',
-            fontWeight: 'bold',
-            cursor: 'pointer',
             display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontFamily: 'var(--font-system)'
+            alignItems: 'flex-start',
+            gap: 'var(--space-4)',
+            position: 'relative',
+            zIndex: 2,
+            pointerEvents: 'auto'
           }}
-          onMouseDown={(e) => e.currentTarget.style.borderStyle = 'inset'}
-          onMouseUp={(e) => e.currentTarget.style.borderStyle = 'outset'}
-          title={currentEntry.isFavorite ? 'Remove from favorites' : 'Add to favorites'}
         >
-          {currentEntry.isFavorite ? '★' : '☆'}
-        </button>
+          {/* Text content removed - only creatures now */}
+        </div>
+
+        {/* Header Ambient Animation Container */}
+        <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden' }}>
+          <AdvancedAmbientManager 
+            isActive={true}
+            entryCount={1}
+            currentText={currentEntry.content}
+            viewportWidth={window.innerWidth - 288} // Subtract sidebar width
+            viewportHeight={120} // Only banner height
+          />
+        </div>
       </div>
       
       {/* ===== ENTRY METADATA BAR ===== */}
@@ -231,54 +215,21 @@ export const EditorContainer: React.FC = () => {
           flex: 1,
           overflow: 'auto',
           position: 'relative',
-          background: 'var(--cga-black)'
+          background: 'var(--cga-black)' // Black text editor area
         }}
       >
-        {/* CRT Effect Overlay */}
-        <div 
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            pointerEvents: 'none',
-            background: 'repeating-linear-gradient(0deg, rgba(51,255,51,0.05), rgba(51,255,51,0.05) 2px, transparent 2px, transparent 4px)',
-            zIndex: 1
-          }}
-        />
+        {/* CRT Effect Overlay Removed - Plain white background */}
 
         {/* Editor Content */}
-        <div style={{ position: 'relative', zIndex: 2 }}>
+        <div style={{ 
+          position: 'relative', 
+          zIndex: 2,
+          padding: '12px 4px' // Very minimal padding to maximize editor width
+        }}>
           <Editor
             entryId={currentEntry.id}
             initialContent={currentEntry.content}
           />
-        </div>
-
-        {/* Line Numbers */}
-        <div 
-          style={{
-            position: 'absolute',
-            left: 0,
-            top: 0,
-            bottom: 0,
-            width: '40px',
-            background: 'var(--cga-dark-gray)',
-            borderRight: '2px solid var(--cga-cyan)',
-            fontFamily: 'var(--font-terminal)',
-            fontSize: '12px',
-            color: 'var(--cga-light-gray)',
-            padding: '16px 4px',
-            textAlign: 'right',
-            lineHeight: '1.3',
-            userSelect: 'none',
-            zIndex: 3
-          }}
-        >
-          {Array.from({ length: 50 }, (_, i) => (
-            <div key={i}>{String(i + 1).padStart(3, '0')}</div>
-          ))}
         </div>
       </div>
 

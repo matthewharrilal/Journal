@@ -83,9 +83,7 @@ const FlameEffect: React.FC<FlameEffectProps> = ({
       fontSize: `${12 * multiplier}px`,
       lineHeight: 1,
       whiteSpace: 'pre' as const,
-      imageRendering: 'pixelated' as const,
-      imageRendering: '-moz-crisp-edges' as const,
-      imageRendering: 'crisp-edges' as const,
+        imageRendering: 'pixelated' as const,
       opacity: isVisible ? settings.opacityMultiplier : 0,
       transition: 'opacity 0.5s ease-in-out',
     };

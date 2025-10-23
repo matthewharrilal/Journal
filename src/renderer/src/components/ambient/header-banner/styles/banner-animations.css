@@ -1,0 +1,267 @@
+/* ============================================================================
+   HEADER BANNER ANIMATIONS
+   ============================================================================ */
+
+/* Cloud floating animation */
+@keyframes float-cloud {
+  0% {
+    transform: translateX(-100px) translateY(0);
+  }
+  50% {
+    transform: translateX(50vw) translateY(-5px);
+  }
+  100% {
+    transform: translateX(100vw) translateY(0);
+  }
+}
+
+/* Star twinkling */
+@keyframes twinkle-star {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Aurora wave effect */
+@keyframes aurora-wave {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translateY(-10px);
+  }
+}
+
+/* Flag flutter */
+@keyframes flag-flutter {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+/* Candle flicker */
+@keyframes candle-flicker {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  25% {
+    opacity: 0.8;
+    filter: brightness(0.9);
+  }
+  50% {
+    opacity: 0.95;
+    filter: brightness(1.1);
+  }
+  75% {
+    opacity: 0.85;
+    filter: brightness(0.95);
+  }
+}
+
+/* Dragon flying across */
+@keyframes dragon-fly {
+  0% {
+    transform: translateX(-60px) translateY(0);
+  }
+  50% {
+    transform: translateX(50vw) translateY(-15px);
+  }
+  100% {
+    transform: translateX(100vw) translateY(0);
+  }
+}
+
+/* Knight marching */
+@keyframes knight-march {
+  0%, 100% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(0) translateY(-2px);
+  }
+}
+
+/* Lantern sway */
+@keyframes lantern-sway {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+/* Lightning flash */
+@keyframes lightning-flash {
+  0%, 100% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.8;
+  }
+  40%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Rain droplet fall */
+@keyframes rain-fall {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(120px);
+    opacity: 0;
+  }
+}
+
+/* Snowflake drift */
+@keyframes snow-drift {
+  0% {
+    transform: translateX(0) translateY(-10px) rotate(0deg);
+  }
+  50% {
+    transform: translateX(20px) translateY(60px) rotate(180deg);
+  }
+  100% {
+    transform: translateX(0) translateY(130px) rotate(360deg);
+  }
+}
+
+/* Fog roll */
+@keyframes fog-roll {
+  0% {
+    transform: translateX(-200px);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateX(100vw);
+    opacity: 0.1;
+  }
+}
+
+/* Firefly glow pulse */
+@keyframes firefly-glow {
+  0%, 100% {
+    opacity: 0;
+    box-shadow: 0 0 0 rgba(255, 255, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 8px rgba(255, 255, 0, 0.8);
+  }
+}
+
+/* Clock hand rotation */
+@keyframes clock-hour-hand {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes clock-minute-hand {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Parallax background */
+@keyframes parallax-slow {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-10px);
+  }
+}
+
+/* Breathing idle animation */
+@keyframes breathing {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Utility classes */
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  -ms-interpolation-mode: nearest-neighbor;
+}
+
+.no-pointer-events {
+  pointer-events: none;
+}
+
+.hardware-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Performance optimizations */
+.background-layer,
+.midground-layer,
+.atmospheric-layer,
+.character-layer,
+.foreground-layer {
+  contain: layout style paint;
+  will-change: transform;
+}
+
+/* Smooth transitions */
+.banner-element {
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+/* Debug styles */
+.debug-overlay {
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  line-height: 1.2;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .header-banner-manager {
+    height: 80px;
+  }
+  
+  .debug-overlay {
+    font-size: 8px;
+    padding: 2px 4px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .header-banner-manager {
+    height: 160px;
+  }
+}

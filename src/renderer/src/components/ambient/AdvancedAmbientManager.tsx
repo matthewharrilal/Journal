@@ -36,6 +36,9 @@ import EdgeCritters from './interactive/EdgeCritters';
 import MilestoneAnimations from './interactive/MilestoneAnimations';
 import IdleInteractions from './interactive/IdleInteractions';
 
+// Import header banner system
+import { HeaderBannerManager } from './header-banner';
+
 interface AmbientConfig {
   // Global settings
   enabled: boolean;
@@ -48,6 +51,7 @@ interface AmbientConfig {
   screensavers: boolean;
   webElements: boolean;
   interactive: boolean;
+  headerBanner: boolean;
   
   // Performance settings
   maxCreatures: number;
@@ -74,11 +78,12 @@ const AdvancedAmbientManager: React.FC<AdvancedAmbientManagerProps> = ({
     enabled: true,
     debugMode: false,
     performanceMode: 'medium',
-    creatures: true,
+    creatures: false, // Disable creatures to remove ASCII art from sidebar
     environmental: true,
     screensavers: true,
     webElements: true,
     interactive: true,
+    headerBanner: true,
     maxCreatures: 5,
     maxEffects: 3,
     frameRate: 60,
@@ -163,6 +168,15 @@ const AdvancedAmbientManager: React.FC<AdvancedAmbientManagerProps> = ({
     console.log('Idle interaction ended:', interaction);
   };
 
+  // Get current season based on date
+  const getCurrentSeason = (): 'spring' | 'summer' | 'autumn' | 'winter' => {
+    const month = new Date().getMonth();
+    if (month >= 2 && month <= 4) return 'spring';
+    if (month >= 5 && month <= 7) return 'summer';
+    if (month >= 8 && month <= 10) return 'autumn';
+    return 'winter';
+  };
+
   if (!isActive || !config.enabled) return null;
 
   return (
@@ -184,6 +198,17 @@ const AdvancedAmbientManager: React.FC<AdvancedAmbientManagerProps> = ({
                       
                       return (
                         <>
+                          {/* Header Banner System */}
+                          {config.headerBanner && (
+                            <HeaderBannerManager
+                              timeOfDay={timeOfDay}
+                              weather={weather}
+                              season={getCurrentSeason()}
+                              isTyping={currentText.length > 0}
+                              performanceMode={config.performanceMode}
+                            />
+                          )}
+
                           {/* Creatures System */}
                           {config.creatures && (
                             <CreatureManager
@@ -393,6 +418,7 @@ const AdvancedAmbientManager: React.FC<AdvancedAmbientManagerProps> = ({
                               <div>Screensavers: {config.screensavers ? 'ON' : 'OFF'}</div>
                               <div>Web Elements: {config.webElements ? 'ON' : 'OFF'}</div>
                               <div>Interactive: {config.interactive ? 'ON' : 'OFF'}</div>
+                              <div>Header Banner: {config.headerBanner ? 'ON' : 'OFF'}</div>
                             </div>
                           )}
 
