@@ -251,7 +251,7 @@
 /* Responsive adjustments */
 @media (max-width: 640px) {
   .header-banner-manager {
-    height: 80px;
+    height: 140px;
   }
   
   .debug-overlay {
@@ -262,6 +262,6 @@
 
 @media (min-width: 1440px) {
   .header-banner-manager {
-    height: 160px;
+    height: 200px;
   }
 }

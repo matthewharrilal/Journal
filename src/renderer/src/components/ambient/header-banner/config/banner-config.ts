@@ -9,13 +9,13 @@
  */
 export const BANNER_CONFIG = {
   /** Height of banner in pixels */
-  height: 120,
+  height: 200,
   
   /** Minimum height for responsive design */
-  minHeight: 80,
+  minHeight: 120,
   
   /** Maximum height */
-  maxHeight: 160,
+  maxHeight: 220,
   
   /** Responsive breakpoints */
   breakpoints: {

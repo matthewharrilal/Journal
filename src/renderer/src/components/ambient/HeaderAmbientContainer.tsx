@@ -4,8 +4,8 @@ import { RuneScapeUI } from './voxel/RuneScapeUI';
 import { VoxelSpriteCache } from './voxel/VoxelSpriteCache';
 import { PerformanceMonitor, PerformanceMonitorHandle } from './PerformanceMonitor';
 
-const HEADER_HEIGHT = 120; // px - TALLER for white background
-const HEADER_FLOOR = 80; // px - where creatures walk
+const HEADER_HEIGHT = 200; // px - TALLER to fit banner content
+const HEADER_FLOOR = 160; // px - where creatures walk
 
 export function HeaderAmbientContainer() {
   const performanceMonitorRef = useRef<PerformanceMonitorHandle>(null);
